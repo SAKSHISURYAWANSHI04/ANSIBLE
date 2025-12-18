@@ -1,0 +1,53 @@
+# lamp --> amazon linux-->
+#httpd,mariadb105-server, mariadb,php,php-fpm
+---
+- name: install lamp in amazon linux
+  hosts: localhost
+  become: yes
+  tasks:
+  #install httpd
+  - name: install httpd package
+    ansible.builtin.dnf:
+     name: httpd
+     state: present
+   #install mariadb
+  - name: install mariadb package
+    ansible.builtin.dnf:
+     name: mariadb105-server
+     state: present
+  #install mariadb
+  - name: install php package
+    ansible.builtin.dnf:
+     name:
+       - php
+       - php-fpm
+     state: present
+
+     #start httpd
+  - name: start and enable httpd
+    ansible.builtin.systemd:
+     name: httpd
+     state: started
+     enabled: true
+     #start mariadb
+  - name: start and enable mariadb
+    ansible.builtin.systemd:
+     name: mariadb
+     state: started
+     enabled: true
+     #start php
+  - name: startand enable php
+    ansible.builtin.systemd:
+     name: php-fpm
+     state: started
+     enabled: true
+     # deploy php
+  - name: deploy php
+    ansible.builtin.copy:
+     dest: /var/www/html/index.php
+     content:
+            <?php
+            phpinfo();
+            ?>
+~
+~
